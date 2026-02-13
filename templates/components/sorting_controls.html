@@ -1,0 +1,26 @@
+<div class="sorting-controls">
+    <label for="sort-by">Sort by:</label>
+    <select id="sort-by">
+        <option value="id">Default</option>
+        <option value="priority">Priority</option>
+        <option value="description">Alphabetical</option>
+        <option value="due_date">Due Date</option>
+    </select>
+    
+    <label>
+        <input type="checkbox" id="reverse-order"> Reverse
+    </label>
+</div>
+
+<style>
+.sorting-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    align-items: center;
+}
+
+.sorting-controls label {
+    font-weight: bold;
+}
+</style>

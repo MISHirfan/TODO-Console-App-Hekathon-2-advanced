@@ -1,0 +1,47 @@
+<div class="filter-controls">
+    <div class="filter-group">
+        <label for="status-filter">Status:</label>
+        <select id="status-filter">
+            <option value="">All</option>
+            <option value="pending">Pending</option>
+            <option value="completed">Completed</option>
+        </select>
+    </div>
+    
+    <div class="filter-group">
+        <label for="priority-filter">Priority:</label>
+        <select id="priority-filter">
+            <option value="">All</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+        </select>
+    </div>
+    
+    <div class="filter-group">
+        <label for="category-filter">Category:</label>
+        <select id="category-filter">
+            <option value="">All</option>
+        </select>
+    </div>
+</div>
+
+<style>
+.filter-controls {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 120px;
+}
+
+.filter-group label {
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+</style>

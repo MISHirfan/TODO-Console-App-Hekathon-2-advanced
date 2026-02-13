@@ -1,0 +1,31 @@
+<span class="priority-indicator {{ priority_level }}"></span>
+<span class="priority-label">{{ priority_level|title }}</span>
+
+<style>
+.priority-indicator {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.priority-indicator.high {
+    background-color: #f44336;
+    box-shadow: 0 0 5px #f44336;
+}
+
+.priority-indicator.medium {
+    background-color: #ffeb3b;
+    box-shadow: 0 0 5px #ffeb3b;
+}
+
+.priority-indicator.low {
+    background-color: #4CAF50;
+    box-shadow: 0 0 5px #4CAF50;
+}
+
+.priority-label {
+    font-weight: bold;
+}
+</style>

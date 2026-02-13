@@ -1,0 +1,259 @@
+openapi: 3.0.0
+info:
+  title: Task Management API
+  version: 1.0.0
+  description: API for managing tasks with enhanced features like priorities, categories, search, and filtering
+
+paths:
+  /tasks:
+    get:
+      summary: Get all tasks with optional filtering and sorting
+      parameters:
+        - name: status
+          in: query
+          description: Filter tasks by status (pending/completed)
+          required: false
+          schema:
+            type: string
+            enum: [pending, completed]
+        - name: priority
+          in: query
+          description: Filter tasks by priority (low/medium/high)
+          required: false
+          schema:
+            type: string
+            enum: [low, medium, high]
+        - name: category
+          in: query
+          description: Filter tasks by category
+          required: false
+          schema:
+            type: string
+        - name: sortBy
+          in: query
+          description: Sort tasks by field (dueDate, priority, title)
+          required: false
+          schema:
+            type: string
+            enum: [dueDate, priority, title]
+        - name: sortOrder
+          in: query
+          description: Sort order (asc/desc)
+          required: false
+          schema:
+            type: string
+            enum: [asc, desc]
+      responses:
+        '200':
+          description: List of tasks
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Task'
+    post:
+      summary: Create a new task
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TaskInput'
+      responses:
+        '201':
+          description: Task created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+
+  /tasks/{id}:
+    get:
+      summary: Get a specific task
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Task details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+        '404':
+          description: Task not found
+    put:
+      summary: Update a task
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TaskUpdate'
+      responses:
+        '200':
+          description: Task updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+        '404':
+          description: Task not found
+    delete:
+      summary: Delete a task
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Task deleted successfully
+        '404':
+          description: Task not found
+
+  /tasks/search:
+    get:
+      summary: Search tasks by title or description
+      parameters:
+        - name: q
+          in: query
+          description: Search query string
+          required: true
+          schema:
+            type: string
+        - name: limit
+          in: query
+          description: Maximum number of results to return
+          required: false
+          schema:
+            type: integer
+            default: 20
+      responses:
+        '200':
+          description: Search results
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Task'
+
+components:
+  schemas:
+    Task:
+      type: object
+      required:
+        - id
+        - title
+        - status
+        - createdAt
+        - updatedAt
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the task
+        title:
+          type: string
+          description: The task title
+          maxLength: 200
+        description:
+          type: string
+          description: Detailed description of the task
+          maxLength: 1000
+        status:
+          type: string
+          description: Current status of the task
+          enum: [pending, completed]
+        priority:
+          type: string
+          description: Priority level of the task
+          enum: [low, medium, high]
+          default: medium
+        category:
+          type: string
+          description: Category or tag for organizing tasks
+          maxLength: 50
+        dueDate:
+          type: string
+          format: date
+          description: Deadline for completing the task
+        createdAt:
+          type: string
+          format: date-time
+          description: Timestamp when the task was created
+        updatedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the task was last modified
+
+    TaskInput:
+      type: object
+      required:
+        - title
+      properties:
+        title:
+          type: string
+          description: The task title
+          maxLength: 200
+        description:
+          type: string
+          description: Detailed description of the task
+          maxLength: 1000
+        status:
+          type: string
+          description: Current status of the task
+          enum: [pending, completed]
+          default: pending
+        priority:
+          type: string
+          description: Priority level of the task
+          enum: [low, medium, high]
+          default: medium
+        category:
+          type: string
+          description: Category or tag for organizing tasks
+          maxLength: 50
+        dueDate:
+          type: string
+          format: date
+          description: Deadline for completing the task
+
+    TaskUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+          description: The task title
+          maxLength: 200
+        description:
+          type: string
+          description: Detailed description of the task
+          maxLength: 1000
+        status:
+          type: string
+          description: Current status of the task
+          enum: [pending, completed]
+        priority:
+          type: string
+          description: Priority level of the task
+          enum: [low, medium, high]
+        category:
+          type: string
+          description: Category or tag for organizing tasks
+          maxLength: 50
+        dueDate:
+          type: string
+          format: date
+          description: Deadline for completing the task
